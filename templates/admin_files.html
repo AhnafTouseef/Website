@@ -99,7 +99,7 @@
         <button class="a-btn small primary" type="button" id="fb-edit-save">save (Ctrl+S)</button>
         <button class="a-btn small" type="button" id="fb-edit-close">close</button>
     </div>
-    <textarea id="fb-edit-text" spellcheck="false" wrap="off"></textarea>
+    <textarea id="fb-edit-text" data-code="text" data-height="min(68vh, 44rem)" data-resize="no" spellcheck="false" wrap="off"></textarea>
     <div class="fb-edit-msg" id="fb-edit-msg"></div>
 </dialog>
 
@@ -113,6 +113,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ asset('js/codeedit.js') }}"></script>
 <script src="{{ asset('js/admin_files.js') }}"></script>
 <script src="{{ asset('js/admin_csv.js') }}"></script>
 {% endblock %}

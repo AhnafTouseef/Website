@@ -547,6 +547,7 @@
             }
             editing = { path: e.path, mtime: d.mtime, clean: d.text };
             $('#fb-edit-name').textContent = 'content/' + e.path;
+            if (etext.codeEdit) etext.codeEdit.setLang(window.CodeEdit.langFor(e.path));      // colours by file type
             etext.value = d.text;
             editing.clean = etext.value;          // a text box turns CRLF into LF, so compare with what it really holds
             estate.textContent = '';

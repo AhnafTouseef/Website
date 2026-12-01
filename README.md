@@ -132,6 +132,31 @@ Style and behaviour changes (colours, spacing, animations, small scripts) go her
 - **Way out:** add `?nocustom=1` to any public address to see that page without custom code.
 - **Limits:** 200 KB each for CSS and JS. The CSS box warns (but still saves) when its `{` and `}` do not pair up. One site-wide CSS and one JS; no per-page versions.
 
+## Code editor and shortcuts
+
+The two boxes on the **Custom code** page and the file manager's text editor (any text file, coloured by its extension) are a real code editor, not a plain text box: syntax colours, line numbers, folding, bracket matching and auto-closing, auto-indent, auto-complete suggestions (Ctrl+Space; CSS properties, JS keywords and so on), a find/replace bar, and a status bar with line and column, language, word wrap and a **shortcuts** list. Languages: CSS, JavaScript, TypeScript, JSON (invalid JSON gets a red mark, but saving is never blocked), HTML, XML/SVG, Markdown and Python; any other file is plain text with the same shortcuts.
+
+| Keys | Does |
+|---|---|
+| Ctrl+F, Ctrl+H, F3 / Shift+F3, Ctrl+G | find, find and replace, next / previous match, go to line |
+| Ctrl+D, Ctrl+Shift+L | select the next occurrence of the word, select every occurrence (then type once to edit them all) |
+| Alt+Click, Ctrl+Alt+Up/Down, Alt+Shift+drag | extra cursors, column selection |
+| Alt+Up/Down, Shift+Alt+Up/Down | move line, copy line |
+| Ctrl+Shift+K, Ctrl+L | delete line, select line |
+| Ctrl+Enter, Ctrl+Shift+Enter | new line below, new line above |
+| Ctrl+/, Shift+Alt+A | comment line (in the file's own comment style), block comment |
+| Tab, Shift+Tab, Ctrl+], Ctrl+[ | indent (4 spaces), outdent |
+| Ctrl+Shift+[ and ], Ctrl+Shift+\\ | fold and unfold, jump to the matching bracket |
+| Alt+Z | word wrap on / off |
+| Ctrl+Z, Ctrl+Y, Ctrl+U | undo, redo, undo the last cursor move |
+| Ctrl+S | save (file editor) |
+
+On a Mac use Cmd for Ctrl and Option for Alt. Escape closes the find bar, or the file editor when nothing is selected.
+
+- **How it is built:** the editor is CodeMirror 6 (MIT licence), bundled into one file, `static/js/codeedit.js`, so nothing is loaded from the internet. `static/js/codeedit.src.js` is the readable source (our wrapper); to rebuild the bundle: `npm install esbuild codemirror @codemirror/state @codemirror/view @codemirror/commands @codemirror/search @codemirror/autocomplete @codemirror/language @codemirror/lint @codemirror/lang-css @codemirror/lang-javascript @codemirror/lang-json @codemirror/lang-html @codemirror/lang-markdown @codemirror/lang-python @codemirror/lang-xml @lezer/highlight`, then `npx esbuild codeedit.src.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=codeedit.js`, and put the licence line back at the top of the result.
+- **Fallback:** the original text box is kept in the page, hidden, and stays in sync (the form still posts it). If `codeedit.js` is missing or fails to load, the plain text box simply shows instead.
+- **Other text boxes** (descriptions, bios and so on) are ordinary text boxes on purpose; only code gets the editor. To give another box the editor, add `data-code="css"` (or `javascript`, `json`, `html`, `markdown`, `python`, `text`) and load `js/codeedit.js` before the page's own script.
+
 ## Link previews and search basics
 
 Every public page carries a `<meta name="description">`, a canonical link, Open Graph and Twitter-card tags (so a pasted link shows a title, description and picture), a favicon and JSON-LD (Organization on the home page, Course on course pages, Event for the next dated webinar). The picture is the course thumbnail, the instructor photo or the webinar cover where there is one, otherwise the home brand slide. The description comes from the course/instructor/webinar text, or from the home slide's text on general pages.
@@ -160,7 +185,7 @@ Admin, *files*: a full file manager for everything under `content/` (the code in
 - Upload files or whole folders (button or drag and drop, with progress), new folder, new text file, rename, copy, cut, paste, move by dragging (hold Ctrl to copy), properties with the public link.
 - Name clashes always ask: replace, keep both, or skip.
 - **Delete moves to the trash** (admin, *trash*), where it can be restored in place. Core folders (`course`, `instructors`, `webinars`, `images`, `logo`) cannot be deleted, renamed or moved.
-- Preview images, PDF, audio and video. Edit `.json`, `.csv`, `.txt` and `.md` in place (JSON is validated before it is saved; Ctrl+S saves).
+- Preview images, PDF, audio and video. Edit any text file in place in the code editor (colours and shortcuts, see *Code editor and shortcuts*; Ctrl+S saves).
 - **Zip:** upload a zip and unpack it (into a folder named after it, or right here), unzip a zip already on the server, or select files and folders and download them as one zip.
 - Keyboard: click / Ctrl-click / Shift-click, Ctrl+A, F2, Delete, Enter, Backspace (up), Ctrl+C / X / V, arrow keys.
 - Inside `course/`, `instructors/` and `webinars/` every folder is one course, person or webinar, so folder names must be lowercase slugs and loose files are not accepted there.
@@ -282,6 +307,7 @@ Problems (bad JSON, unknown instructor name, missing curriculum) never crash the
 
 A developer-style control panel for courses. It is not linked from the public site.
 
+- **Scroll position:** clicking a link to the page you are already on, saving, deleting, sorting and so on reload the page, and the console puts you back where you were instead of at the top (`static/js/admin_scroll.js`; the position is remembered for 20 seconds and only if the next page is the same address; going to another page, back/forward and reload are left alone). When a save leaves its message at the top, out of sight, the message is also shown as a small note for a few seconds. If a save fails, you are left at the top so the error is visible.
 - URL: `http://127.0.0.1:5001/_console/` (change the path with the `ADMIN_URL_PREFIX` environment variable, e.g. `ADMIN_URL_PREFIX=ops-7f3k`)
 - Password: on first start a random password is generated, saved in `admin_password.txt` and printed once in the terminal. To choose your own, set the `ADMIN_PASSWORD` environment variable or edit that file.
 - `secret_key.txt` (session signing key) is generated the same way, or set `SECRET_KEY`. Keep both files private; `.gitignore` already excludes them.

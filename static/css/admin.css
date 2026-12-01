@@ -672,3 +672,23 @@ th.sortable[aria-sort="descending"]::after { content: " \25BE"; opacity: 1; }
 .cc-actions .right { margin-left: auto; }
 .cc-notes p { margin: 0 0 0.5rem; color: var(--a-dim); }
 .cc-notes code, .a-title code { color: var(--a-text); }
+
+/* code editor (static/js/codeedit.js): the textarea is replaced by an editor with syntax colours and VS Code style keys */
+.ce-wrap { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 9rem; background: #0b1118; border: 1px solid var(--a-line); overflow: hidden; }
+.ce-resizable { resize: vertical; }
+.ce-host { flex: 1; min-height: 0; }
+.ce-host .cm-editor { height: 100%; }
+.ce-status { display: flex; align-items: center; gap: 0.8rem; flex: none; padding: 0.15rem 0.7rem; background: #14202d; border-top: 1px solid #1c2a38; color: var(--a-dim); font-size: 0.74rem; white-space: nowrap; overflow: hidden; }
+.ce-sp { flex: 1; }
+.ce-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ce-btn:hover, .ce-btn:focus-visible { color: var(--a-text); text-decoration: underline; }
+.ce-help { position: absolute; right: 0.6rem; bottom: 1.9rem; z-index: 5; max-height: calc(100% - 3rem); overflow: auto; padding: 0.6rem 0.8rem; background: #14202d; border: 1px solid #2b3f55; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); font-size: 0.78rem; }
+.ce-help[hidden] { display: none; }
+.ce-help-h { font-weight: 700; margin-bottom: 0.4rem; color: var(--a-text); }
+.ce-help td { padding: 0.12rem 0.9rem 0.12rem 0; color: var(--a-dim); vertical-align: top; }
+.ce-help td.k { color: var(--a-text); white-space: nowrap; padding-right: 0; }
+.fb-edit .ce-wrap { border: 0; }
+
+/* a save message that would be scrolled out of sight is repeated here for a few seconds (static/js/admin_scroll.js) */
+.a-notes { position: fixed; top: 4rem; right: 1rem; z-index: 60; display: grid; gap: 0.4rem; width: min(26rem, calc(100vw - 2rem)); }
+.a-note { margin: 0; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }

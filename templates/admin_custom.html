@@ -50,7 +50,7 @@
         <header><b>CSS</b><span>loaded last, so it wins over main.css and responsive.css at equal specificity</span>
             <span class="right dim mono-sm"><span id="cc-css-n">0</span> / {{ limit // 1024 }} KB</span></header>
         <div class="body">
-            <textarea name="css" id="cc-css" class="cc-area" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="/* e.g. .btn-primary { transition: transform .2s; } */">{{ css }}</textarea>
+            <textarea name="css" id="cc-css" class="cc-area" data-code="css" data-height="min(46vh, 26rem)" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="/* e.g. .btn-primary { transition: transform .2s; } */">{{ css }}</textarea>
         </div>
     </section>
 
@@ -58,7 +58,7 @@
         <header><b>JS</b><span>loaded last, after the page is parsed; a runtime error is logged to the console and stops nothing else</span>
             <span class="right dim mono-sm"><span id="cc-js-n">0</span> / {{ limit // 1024 }} KB</span></header>
         <div class="body">
-            <textarea name="js" id="cc-js" class="cc-area" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="// e.g. document.querySelectorAll('.card').forEach(function (c) { c.classList.add('fade-in'); });">{{ js }}</textarea>
+            <textarea name="js" id="cc-js" class="cc-area" data-code="javascript" data-height="min(46vh, 26rem)" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="// e.g. document.querySelectorAll('.card').forEach(function (c) { c.classList.add('fade-in'); });">{{ js }}</textarea>
         </div>
     </section>
 
@@ -116,6 +116,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ asset('js/codeedit.js') }}"></script>
 <script>
 (function () {
     var form = document.getElementById('cc-form');
